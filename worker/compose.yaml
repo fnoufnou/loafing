@@ -1,0 +1,22 @@
+# Loafing ingest worker. Reads camera segments read-only, writes ./data, syncs to the web server.
+services:
+  worker:
+    build: .
+    image: loafing-worker:local
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cpus: 1.0
+    mem_limit: 512m
+    env_file: [.env]
+    environment:
+      LOAFING_TZ: Europe/Amsterdam
+    volumes:
+      - /home/home/qorewitness/data/camera-1/segments:/camera/segments:ro
+      - ${LOAFING_HOME:-.}/data:/data
+      - ${LOAFING_HOME:-.}/keys:/keys:ro
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: "3"}

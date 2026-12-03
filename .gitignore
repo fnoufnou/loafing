@@ -1,5 +1,9 @@
 site/p/
 site/v/
 *.tar
+*.tgz
 node_modules/
 .env
+worker/data/
+worker/keys/
+__pycache__/

@@ -1,0 +1,24 @@
+[Unit]
+Description=Loafing API (votes and pose feed)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/node --disable-warning=ExperimentalWarning /opt/corgi/server/server.ts
+Environment=LOAFING_DATA=/srv/loafing/data LOAFING_PORT=8790
+EnvironmentFile=/etc/loafing.env
+DynamicUser=yes
+StateDirectory=loafing
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
