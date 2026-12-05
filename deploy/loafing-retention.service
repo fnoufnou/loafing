@@ -1,0 +1,6 @@
+[Unit]
+Description=Loafing: remove evidence ZIPs older than one year
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/find /srv/loafing/data/media/c -name "*.zip" -type f -mtime +365 -delete

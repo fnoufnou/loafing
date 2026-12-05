@@ -67,7 +67,13 @@ function mineSet(device: string | null): Set<string> {
   if (!device || !DEV.test(device)) return new Set();
   return new Set((qMine.all(device) as { pose: string }[]).map((r) => r.pose));
 }
-const out = (p: Pose, mine: Set<string>) => ({ ...p, n: counts.get(p.id) ?? 0, mine: mine.has(p.id) });
+// Evidence ZIPs are kept for a year; after that the pose no longer offers one.
+const YEAR = 365 * 864e5;
+const out = (p: Pose & { proof?: unknown; seg?: string; namer?: string }, mine: Set<string>) => {
+  const { seg: _seg, namer: _namer, ...rest } = p;
+  const proof = p.proof && Date.now() - Date.parse(p.start) < YEAR ? p.proof : null;
+  return { ...rest, proof, n: counts.get(p.id) ?? 0, mine: mine.has(p.id) };
+};
 function send(res: ServerResponse, code: number, body: unknown, cache = 'no-store') {
   const s = JSON.stringify(body);
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache,

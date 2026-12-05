@@ -9,6 +9,7 @@ Live (beta): https://loafing.fnoufnou.com
 - The camera records to a QoreWitness box, which seals every 10-minute window on the QoreChain testnet. Every still and loop on the site comes from a sealed clip.
 - `worker/` runs at home next to the camera. Once a minute it takes one frame, checks whether the corgi is in bed and whether her pose changed (MobileNetV3-small features plus two small linear probes, ONNX Runtime, CPU only). After 5 minutes in a new pose it makes a still, a loop and a name, and syncs the public files to the web server with rsync.
 - Names: "The {Adjective} {Noun}" from word lists matched to the pose group (curled up, upright, stretched out), the time of day and night vision. With an `ANTHROPIC_API_KEY` in `worker/.env`, Claude names each still from what it sees, and the word lists are the fallback.
+- Each pose links to its original camera minute: an evidence ZIP with the clip and its QoreWitness receipt, ready for the QoreWitness verifier. ZIPs are kept for a year.
 - `server/` is a small Node 22 API with no dependencies: the pose feed, Best of, day timelines and Aww votes in SQLite. One vote per device per pose, and you can take it back.
 - `site/` is the app: one HTML file, a service worker and a manifest, so it installs to a phone home screen.
 

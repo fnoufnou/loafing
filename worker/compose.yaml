@@ -14,7 +14,7 @@ services:
     environment:
       LOAFING_TZ: Europe/Amsterdam
     volumes:
-      - /home/home/qorewitness/data/camera-1/segments:/camera/segments:ro
+      - /home/home/qorewitness/data/camera-1:/camera:ro
       - ${LOAFING_HOME:-.}/data:/data
       - ${LOAFING_HOME:-.}/keys:/keys:ro
     logging:

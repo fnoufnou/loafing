@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image
 from feat import Feat, saturation
 import names
+import seal
 
 SEG_DIR = os.environ.get('LOAFING_SEGMENTS', '/camera/segments')
 DATA = os.environ.get('LOAFING_DATA', '/data')
@@ -263,7 +264,7 @@ class Worker:
         name, src, group = names.pick(GROUPS[g], float(probs[g]), MIN_CONF, night, start, used, webp, log)
         p = {'id': pid, 'start': iso(start), 'end': iso(t + dt.timedelta(minutes=1)), 'mins': len(cur['frames']),
              'name': name, 'group': group, 'night': int(night), 'img': f's/{pid}.webp', 'loop': f'v/{pid}.mp4',
-             'live': True, 'namer': src}
+             'live': True, 'namer': src, 'seg': seg}
         self.poses.append(p)
         cur['id'] = pid
         self.now['pose'] = pid
@@ -274,6 +275,39 @@ class Worker:
         make_still(seg, os.path.join(PUB, 'media', 'e', name + '.webp'))
         self.now['empty'] = f'e/{name}.webp'
         self.st['empty_at'] = iso(t)
+
+    # ---------- QoreWitness seals ----------
+    def seals(self, budget=20):
+        """Attach an evidence ZIP to poses whose camera minute QoreWitness has sealed."""
+        done = 0
+        for p in reversed(self.poses):
+            if 'proof' in p or p.get('namer') == 'hand' or done >= budget:
+                continue
+            start = dt.datetime.fromisoformat(p['start'])
+            if dt.datetime.now(TZ) - start > dt.timedelta(days=5) and not p.get('seg'):
+                p['proof'] = None
+                continue
+            seg = p.get('seg') or seal.match_segment(os.path.join(PUB, 'media', p['img']), start, SEG_DIR,
+                                                      grab, portrait, minute_of)
+            if not seg:
+                p['proof'] = None
+                log('seal', p['id'], 'no matching clip')
+                continue
+            p['seg'] = seg
+            try:
+                state, proof = seal.build(p, seg, SEG_DIR, PUB, TZ)
+            except Exception as e:
+                log('seal', p['id'], type(e).__name__, str(e)[:200])
+                continue
+            if state == 'ok':
+                p['proof'] = proof
+                log('seal', p['id'], 'sealed in block', proof['block'])
+            elif state == 'gone':
+                p['proof'] = None
+                log('seal', p['id'], proof)
+            done += 1
+            self.dirty = True
+        seal.prune_local(PUB, self.st.get('last_sync_ok', 0))
 
     # ---------- loop ----------
     def pending(self):
@@ -295,6 +329,7 @@ class Worker:
             log('sync failed', r.returncode, r.stderr.decode(errors='replace')[-300:])
         else:
             self.dirty = False
+            self.st['last_sync_ok'] = time.time()
 
     def run(self):
         log('loafing worker up, data', DATA, 'sync', SYNC or 'off', 'namer',
@@ -313,7 +348,11 @@ class Worker:
                 if i % 30 == 29:
                     self.save()
                     self.sync()
-            if todo:
+            try:
+                self.seals()
+            except Exception as e:
+                log('seals', type(e).__name__, str(e)[:200])
+            if todo or self.dirty:
                 self.save()
                 self.sync()
             time.sleep(max(5, 60 - (time.time() - t0)))

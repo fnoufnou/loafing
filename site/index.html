@@ -22,7 +22,7 @@
    COLOUR and TYPE: photo first; toast orange accents on dark glass; Fredoka + Plus Jakarta Sans */
 :root{color-scheme:dark;--toast:#F0823C;--toast-s:#D96B27;--glass:rgba(22,19,17,.42);--ink:#FAF4EC;--muted:#E6DCCF;--nav:58px;--navb:calc(var(--nav) + env(safe-area-inset-bottom))}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#0f0d0c;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;overscroll-behavior-x:none;background:#0f0d0c;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
 #app{position:relative;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:#000}
 @media(min-width:600px){#app{height:min(100dvh,920px);margin-top:max(0px,calc((100dvh - 920px)/2));border-radius:28px}}
 .view{position:absolute;inset:0 0 var(--navb) 0}
@@ -54,7 +54,7 @@ button:focus-visible,.scrub:focus-visible,.tile:focus-visible{outline:3px solid 
 .top{position:absolute;inset:calc(10px + env(safe-area-inset-top)) 12px auto 12px;display:flex;align-items:center;gap:8px;z-index:5;pointer-events:none}
 .top>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:8px;font:600 24px Fredoka,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.5);color:#fff;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
-.brand img{width:38px;height:38px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+.brand img{height:36px;width:auto;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
 .back{border:0;background:var(--glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:6px 14px 6px 10px;min-height:40px;font:600 15px Fredoka,sans-serif;cursor:pointer}
 .back[hidden]{display:none}
 .newp{position:absolute;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;border:0;background:#fff;color:#1a1512;font:600 14px Fredoka,sans-serif;border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
@@ -98,13 +98,40 @@ nav.bar button[aria-current=page] svg{color:var(--toast)}
 .nothing img{width:84px;height:84px}
 .toast{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:#fff;color:#1a1512;padding:8px 14px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;z-index:9;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
-.coach{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.62);display:grid;place-items:center;text-align:center;padding:24px}
-.coach[hidden]{display:none}
-.coach div{max-width:300px}
-.coach img{width:72px;height:72px}
-.coach h3{font:700 26px Fredoka,sans-serif;margin:6px 0 10px}
-.coach p{margin:6px 0;color:var(--muted)}
-.coach button{margin-top:16px;border:0;background:#fff;color:#1a1512;font:700 17px Fredoka,sans-serif;border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer}
+#loader{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(15,13,12,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#loader img{width:min(64%,300px);height:auto;animation:lz-in .6s cubic-bezier(.16,1,.3,1) both,lz-wait 1.6s ease-in-out .6s infinite alternate}
+@keyframes lz-in{from{transform:scale(2.8);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes lz-wait{to{transform:scale(1.035)}}
+#loader.go{animation:lz-fade .34s ease-in forwards}
+#loader.go img{animation:lz-out .3s cubic-bezier(.7,0,.84,0) forwards}
+@keyframes lz-out{from{transform:scale(1)}to{transform:scale(.15);opacity:0}}
+@keyframes lz-fade{to{opacity:0;visibility:hidden}}
+.swipe{position:absolute;left:50%;top:54%;transform:translateX(-50%);z-index:4;pointer-events:none;color:#fff;display:grid;justify-items:center;gap:0;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+.swipe svg{width:34px;height:22px;animation:sw 1.3s cubic-bezier(.3,0,.2,1) infinite;opacity:0}
+.swipe svg:nth-child(2){animation-delay:.12s}
+.swipe span{font:600 13px "Plus Jakarta Sans",sans-serif;opacity:.85;margin-top:2px}
+@keyframes sw{0%{transform:translateY(14px);opacity:0}35%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.swipe.bye{transition:opacity .4s;opacity:0}
+.rail button{position:relative}
+.rail button.ping::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #FFB27A;animation:ping 1.2s cubic-bezier(0,0,.2,1) 2;pointer-events:none}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.seal{pointer-events:auto;margin-top:10px;display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(22,19,17,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--muted);font:600 12.5px "Plus Jakarta Sans",sans-serif;border-radius:999px;padding:5px 11px 5px 8px;min-height:30px;cursor:pointer}
+.seal svg{width:15px;height:15px}
+.sheetbg{position:absolute;inset:0;z-index:25;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}
+.sheetbg[hidden]{display:none}
+.sheet{width:100%;background:#1a1613;border-radius:24px 24px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.4);max-height:86%;overflow:auto}
+.sheet h3{font:700 22px Fredoka,sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.sheet h3 svg{width:24px;height:24px}
+.sheet p{margin:6px 0;color:var(--muted);font-size:14.5px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0;font-size:14px}
+.sheet dt{color:rgba(255,255,255,.6)}.sheet dd{margin:0;color:#fff;overflow-wrap:anywhere}
+.sheet .fp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:none;border:0;color:#fff;padding:0;cursor:pointer;text-align:left}
+.sheet .acts{display:grid;gap:10px;margin-top:14px}
+.sheet .acts a{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;border-radius:14px;font:700 16px Fredoka,sans-serif;text-decoration:none}
+.sheet .acts a.p{background:var(--toast-s);color:#fff}.sheet .acts a.q{background:rgba(255,255,255,.1);color:#fff}
+.sheet small{display:block;margin-top:12px;color:rgba(255,255,255,.55);font-size:12.5px}
+.sheet .x{float:right;border:0;background:rgba(255,255,255,.1);color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#loader img,#loader.go img{animation:none}.swipe svg{animation:none;opacity:1}.rail button.ping::after{animation:none}}
 .side{display:none}
 @media(min-width:1000px){.side{display:block;position:fixed;left:calc(50% + 270px);top:50%;transform:translateY(-50%);max-width:260px;color:#bfb3a6;font-size:14px}.side b{color:#fff;font-family:Fredoka,sans-serif;font-size:22px}.side a{color:#bfb3a6}}
 @media(prefers-reduced-motion:reduce){.burst.go,.live::before{animation:none}.bubble,.dayb{transition:none}}
@@ -112,12 +139,13 @@ nav.bar button[aria-current=page] svg{color:var(--toast)}
 </head>
 <body>
 <div id="app">
+ <div id="loader" aria-hidden="true"><img src="/logo.svg" alt=""></div>
  <section class="view" id="vFeed">
   <div class="reel" id="feed" aria-live="polite"></div>
   <div class="dock" id="dock">
    <div class="srow">
     <button class="dayb prev" id="dPrev" aria-label="Previous day">‹</button>
-    <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Move through the day. Left and right arrows switch days." aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"><svg id="sv"></svg><div class="bubble" id="bub"></div></div>
+    <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Move through the day" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"><svg id="sv"></svg><div class="bubble" id="bub"></div></div>
     <button class="dayb next" id="dNext" aria-label="Next day">›</button>
    </div>
    <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
@@ -134,15 +162,16 @@ nav.bar button[aria-current=page] svg{color:var(--toast)}
   <button id="nMine"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>My Awws</button>
  </nav>
  <div class="toast" id="toast" role="status"></div>
- <div class="coach" id="coach" hidden><div><img src="/logo.svg" alt=""><h3>Welcome to Loafing</h3><p>A corgi, at rest. Every pose from her bed, as it happens.</p><p>Swipe up to go back in time. Swipe right or double-tap for Aww.</p><p>Everything you Aww is kept under My Awws.</p><button id="coachOk">Stay orange!</button></div></div>
+ <div class="sheetbg" id="sheetbg" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div></div>
 </div>
-<div class="side"><b>Loafing</b><p>A corgi, at rest. A camera looks down on her bed. Every new pose gets a still, a 3-second loop and a name, a few minutes after it happens.</p><p>Up and down arrows to move. Right arrow or A for Aww. Hover the day bar for ‹ › to switch days.</p><p>Footage CC0. Code Apache-2.0 on <a href="https://github.com/fnoufnou/loafing">GitHub</a>.<br>Powered by <a href="https://qorewitness.fnoufnou.com">QoreWitness</a> · QoreChain</p></div>
+<div class="side"><b>Loafing</b><p>A corgi, at rest. A camera looks down on her bed. Every new pose gets a still, a 3-second loop and a name, a few minutes after it happens.</p><p>Arrow keys or two-finger scroll to move through the poses. Swipe sideways with two fingers, or press [ and ], to switch days. A for Aww.</p><p>Footage CC0. Code Apache-2.0 on <a href="https://github.com/fnoufnou/loafing">GitHub</a>.<br>Powered by <a href="https://qorewitness.fnoufnou.com">QoreWitness</a> · QoreChain</p></div>
 <script>
 {
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>';
+const SHIELD='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4.5H12Q7.5 4.5 7.5 9V29C7.5 44.5 17.5 55 32 60.5Z" fill="#17483A" transform="matrix(-1 0 0 1 64 0)"/><path d="M32 4.5H12Q7.5 4.5 7.5 9V29C7.5 44.5 17.5 55 32 60.5Z" fill="#2F7D64"/><path d="M19 32.5L28.5 42L46 21.5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TZ='Europe/Amsterdam',M='/media/';
 const fDay=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
 const fHM=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -173,7 +202,7 @@ function Reel(el,opts){
   const pic=motion?`<video muted playsinline loop preload="${near?'auto':'none'}" poster="${M+esc(m.img)}" src="${M+esc(m.loop)}" aria-label="The Corgi: ${esc(m.name)}"></video>`:`<img src="${M+esc(m.img)}" alt="The Corgi: ${esc(m.name)}" ${near?'':'loading="lazy"'}>`;
   return `<section class="slide" data-i="${i}" data-id="${esc(m.id)}"><div class="pic">${pic}</div><div class="shade"></div>
   <div class="stamp">AWW</div><div class="burst">${HEART}</div>
-  <div class="info">${m.live?'<span class="live">In bed now</span><br>':''}<h2>${esc(m.name)}</h2><p>${fDay.format(s)}, ${fHM.format(s)} · held ${dur(m.mins)}${m.live?' so far':''}</p></div>
+  <div class="info">${m.live?'<span class="live">In bed now</span><br>':''}<h2>${esc(m.name)}</h2><p>${fDay.format(s)}, ${fHM.format(s)} · held ${dur(m.mins)}${m.live?' so far':''}</p>${m.proof?`<button class="seal" data-a="v" aria-label="Sealed on QoreChain: how to check this clip">${SHIELD}Sealed on QoreChain</button>`:''}</div>
   <div class="rail"><button data-a="a" aria-label="Aww" aria-pressed="${!!m.mine}" class="${m.mine?'on':''}">${HEART}</button><span class="n">${m.n}</span><button data-a="s" aria-label="Share">${SHARE}</button><span class="n">Share</span></div></section>`};
  R.append=items=>{const start=R.list.length;R.list.push(...items);
   el.insertAdjacentHTML('beforeend',items.map((m,k)=>R.html(m,start+k)).join(''));
@@ -277,7 +306,6 @@ $('dPrev').onclick=()=>stepDay(-1);$('dNext').onclick=()=>stepDay(1);
 $('scrub').addEventListener('pointerdown',e=>{drag=true;$('scrub').setPointerCapture(e.pointerId);scrubTo(e)});
 $('scrub').addEventListener('pointermove',e=>{if(drag)scrubTo(e)});
 $('scrub').addEventListener('pointerup',()=>drag=false);
-$('scrub').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();stepDay(-1)}if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();stepDay(1)}});
 
 // ---------- Aww ----------
 const reelOf=()=>view==='mreel'?mreel:feed;
@@ -322,19 +350,78 @@ async function share(m){
 for(const R of [feed,mreel])R.el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go){feed.goTo(b.dataset.go);return}
  const i=+b.closest('.slide').dataset.i,m=R.list[i];
- if(b.dataset.a==='a')aww(R,i);else if(b.dataset.a==='s')share(m)});
+ if(b.dataset.a==='a')aww(R,i);else if(b.dataset.a==='s')share(m);else if(b.dataset.a==='v')sealSheet(m)});
 
 // ---------- keys ----------
-document.addEventListener('keydown',e=>{if(view==='mine')return;const R=reelOf(),f=R.el;
- if(e.target.closest&&e.target.closest('.scrub'))return;
- if((e.key==='ArrowDown'||e.key==='j')&&f.children[R.cur+1]){e.preventDefault();f.children[R.cur+1].scrollIntoView({behavior:motion?'smooth':'auto'})}
- if((e.key==='ArrowUp'||e.key==='k')&&R.cur>0){e.preventDefault();f.children[R.cur-1].scrollIntoView({behavior:motion?'smooth':'auto'})}
- if(e.key==='ArrowRight'||e.key==='a')aww(R,R.cur,true);
+document.addEventListener('keydown',e=>{if(view==='mine'||!$('sheetbg').hidden)return;const R=reelOf(),f=R.el;
+ if(e.target.closest&&e.target.closest('input,textarea'))return;
+ // Down and Left go back in time (the scrubber's marker moves left), Up and Right go forward.
+ const older=e.key==='ArrowDown'||e.key==='ArrowLeft'||e.key==='j',newer=e.key==='ArrowUp'||e.key==='ArrowRight'||e.key==='k';
+ if(older&&f.children[R.cur+1]){e.preventDefault();f.children[R.cur+1].scrollIntoView({behavior:motion?'smooth':'auto'})}
+ if(newer&&R.cur>0){e.preventDefault();f.children[R.cur-1].scrollIntoView({behavior:motion?'smooth':'auto'})}
+ if(e.key==='a'||e.key==='A')aww(R,R.cur,true);
  if(view==='feed'&&(e.key==='['||e.key==='<'))stepDay(-1);if(view==='feed'&&(e.key===']'||e.key==='>'))stepDay(1)});
+// Two-finger swipe sideways on a trackpad switches days, like the ‹ › buttons.
+let wx=0,wLock=0,wTimer;
+$('feed').addEventListener('wheel',e=>{
+ if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+ e.preventDefault();if(view!=='feed')return;
+ const now=performance.now();if(now<wLock)return;
+ wx+=e.deltaX;clearTimeout(wTimer);wTimer=setTimeout(()=>wx=0,200);
+ if(Math.abs(wx)>70){stepDay(wx>0?1:-1);wx=0;wLock=now+900}
+},{passive:false});
 
 $('newp').onclick=()=>buildFeed();
-try{if(!localStorage.getItem('loafing.seen'))$('coach').hidden=false}catch{}
-$('coachOk').onclick=()=>{$('coach').hidden=true;try{localStorage.setItem('loafing.seen','1')}catch{}feed.play()};
+// ---------- the seal: how to check that a pose is a real camera minute ----------
+const fFull=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+let sheetFrom=null;
+function sealSheet(m){
+ const p=m.proof;if(!p)return;sheetFrom=document.activeElement;
+ const fp=p.sha256,mb=(p.bytes/1048576).toFixed(1);
+ $('sheet').innerHTML=`<button class="x" id="shX" aria-label="Close">×</button><h3 id="shT">${SHIELD}A real minute</h3>
+ <p>This pose comes from one minute of video from the bed camera. QoreWitness sealed that minute on the QoreChain test network, so anyone can check the clip is original and unchanged.</p>
+ <dl><dt>Recorded</dt><dd>${fFull.format(new Date(p.recorded))}</dd><dt>Fingerprint</dt><dd><button class="fp" id="shFp" title="Copy the full SHA-256">${fp.slice(0,10)}…${fp.slice(-8)}</button></dd>${p.block?`<dt>Sealed in</dt><dd>block ${Number(p.block).toLocaleString('en-GB')}</dd>`:''}</dl>
+ <div class="acts"><a class="p" href="${M+esc(p.zip)}" download="loafing-${esc(m.id)}.zip">Download the evidence (ZIP, ${mb} MB)</a><a class="q" href="https://qorewitness.fnoufnou.com/verifier.html" target="_blank" rel="noopener">Check it with QoreWitness Verify ↗</a></div>
+ <small>Drop the ZIP on the Verify page. The still and loop here are cropped copies of the clip, so only the clip itself can be checked. The test network can be reset. Evidence is kept for a year.</small>`;
+ $('sheetbg').hidden=false;$('shX').focus();
+ $('shX').onclick=closeSheet;
+ $('shFp').onclick=async()=>{try{await navigator.clipboard.writeText(fp);toast('Fingerprint copied')}catch{toast(fp)}};
+}
+function closeSheet(){$('sheetbg').hidden=true;if(sheetFrom&&sheetFrom.focus)sheetFrom.focus()}
+$('sheetbg').addEventListener('click',e=>{if(e.target===$('sheetbg'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheetbg').hidden)closeSheet()},true);
+
+// ---------- loader: logo in, hold while the first pose loads, then out ----------
+const t0=performance.now();
+function firstReady(){
+ const s=$('feed').children[0];if(!s)return Promise.resolve();
+ const img=s.querySelector('img'),v=s.querySelector('video');
+ return new Promise(res=>{
+  const done=()=>res();setTimeout(done,3500);
+  if(v){const pi=new Image();pi.onload=pi.onerror=done;pi.src=v.poster}
+  else if(img){if(img.complete)done();else{img.onload=img.onerror=done}}else done();
+ });
+}
+async function leave(){
+ await firstReady();
+ const wait=Math.max(0,700-(performance.now()-t0));
+ setTimeout(()=>{const l=$('loader');l.classList.add('go');setTimeout(()=>{l.remove();hints()},360)},wait);
+}
+// ---------- hints on the first visits: swipe up, and the two buttons ----------
+function hints(){
+ let n=0;try{n=+(localStorage.getItem('loafing.visits')||0)+1;localStorage.setItem('loafing.visits',n)}catch{}
+ if(n>3||view!=='feed')return;
+ const s=$('feed').children[feed.cur];if(!s)return;
+ const sw=kitEl('<div class="swipe" aria-hidden="true"><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17 17 5l12 12"/></svg><svg viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17 17 5l12 12"/></svg><span>Swipe up</span></div>');
+ s.append(sw);
+ const bye=()=>{sw.classList.add('bye');setTimeout(()=>sw.remove(),450);$('feed').removeEventListener('scroll',bye)};
+ $('feed').addEventListener('scroll',bye,{passive:true});setTimeout(bye,4200);
+ const [h,sh]=[s.querySelector('[data-a=a]'),s.querySelector('[data-a=s]')];
+ if(h)setTimeout(()=>h.classList.add('ping'),900);
+ if(sh)setTimeout(()=>sh.classList.add('ping'),2200);
+ setTimeout(()=>{h&&h.classList.remove('ping');sh&&sh.classList.remove('ping')},5200);
+}
+function kitEl(html){const d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
 new ResizeObserver(()=>drawScrub()).observe($('scrub'));
 // Check for news every minute: refresh in place at the top, otherwise offer a pill.
 setInterval(async()=>{if(document.hidden||view!=='feed')return;try{
@@ -347,7 +434,7 @@ setInterval(async()=>{if(document.hidden||view!=='feed')return;try{
 }catch{}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){feed.play();mreel.play()}});
 fetch('/quotes.json').then(r=>r.json()).then(q=>{Q=q}).catch(()=>{}).finally(()=>{
- const h=location.hash.match(/^#p([0-9]{8}-[0-9]{4}b*)$/);buildFeed(h?h[1]:null)});
+ const h=location.hash.match(/^#p([0-9]{8}-[0-9]{4}b*)$/);buildFeed(h?h[1]:null).finally(leave)});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 }
 </script>
