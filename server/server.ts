@@ -26,6 +26,7 @@ CREATE INDEX IF NOT EXISTS aww_device ON aww(device);`);
 const qAdd = db.prepare('INSERT OR IGNORE INTO aww (pose, device, ts) VALUES (?, ?, ?)');
 const qDel = db.prepare('DELETE FROM aww WHERE pose = ? AND device = ?');
 const qMine = db.prepare('SELECT pose FROM aww WHERE device = ?');
+const qMineList = db.prepare('SELECT pose FROM aww WHERE device = ? ORDER BY ts DESC LIMIT 1000');
 const counts = new Map<string, number>();
 for (const r of db.prepare('SELECT pose, COUNT(*) AS n FROM aww GROUP BY pose').all() as { pose: string; n: number }[]) {
   counts.set(r.pose, r.n);
@@ -112,16 +113,14 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     return send(res, 200, { poses: page, more: i + limit < all.length });
   }
 
-  if (req.method === 'GET' && path === '/api/best') {
-    const range = url.searchParams.get('range') ?? 'week';
-    const today = localDate(new Date());
-    const from = range === 'day' ? today : range === 'week' ? localDate(new Date(Date.now() - 6 * 864e5)) : '';
-    const mine = mineSet(device);
-    const list = poses().filter((p) => p.start.slice(0, 10) >= from)
-      .map((p) => out(p, mine))
-      .sort((a, b) => b.n - a.n || (a.start < b.start ? 1 : -1))
-      .slice(0, 30);
-    return send(res, 200, { range, poses: list });
+  if (req.method === 'GET' && path === '/api/mine') {
+    // This device's Awws, most recent Aww first.
+    if (!device || !DEV.test(device)) return send(res, 400, { error: 'bad device' });
+    poses();
+    const rows = qMineList.all(device) as { pose: string }[];
+    const mine = new Set(rows.map((r) => r.pose));
+    const list = rows.map((r) => byId.get(r.pose)).filter((p): p is Pose => !!p).map((p) => out(p, mine));
+    return send(res, 200, { poses: list });
   }
 
   if (req.method === 'GET' && path === '/api/now') {

@@ -2,7 +2,7 @@
 
 A corgi, at rest. A camera looks down on her bed. Every time she settles into a new pose, the site shows it full screen with a name, like "The Midnight Croissant", a 3-second loop and how long she held it. Swipe up to go back in time. Swipe right or double-tap for Aww.
 
-Live (beta): https://corgi.fnoufnou.com
+Live (beta): https://loafing.fnoufnou.com
 
 ## How it works
 

@@ -3,7 +3,7 @@ Description=Loafing API (votes and pose feed)
 After=network.target
 
 [Service]
-ExecStart=/usr/local/bin/node --disable-warning=ExperimentalWarning /opt/corgi/server/server.ts
+ExecStart=/usr/local/bin/node --disable-warning=ExperimentalWarning /opt/loafing/server/server.ts
 Environment=LOAFING_DATA=/srv/loafing/data LOAFING_PORT=8790
 EnvironmentFile=/etc/loafing.env
 DynamicUser=yes
