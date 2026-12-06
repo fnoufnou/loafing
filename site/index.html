@@ -7,13 +7,13 @@
 <meta name="description" content="A corgi, at rest. Every pose from her bed, live. Stay orange!">
 <meta name="theme-color" content="#0f0d0c">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/logo-belly.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180-belly.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="Loafing · a corgi at rest">
 <meta property="og:description" content="Every pose from her bed, live. Stay orange!">
-<meta property="og:image" content="https://loafing.fnoufnou.com/icon-512.png">
+<meta property="og:image" content="https://loafing.fnoufnou.com/icon-512-belly.png">
 <link rel="preload" href="/fonts/Fredoka-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -139,7 +139,7 @@ nav.bar button[aria-current=page] svg{color:var(--toast)}
 </head>
 <body>
 <div id="app">
- <div id="loader" aria-hidden="true"><img src="/logo.svg" alt=""></div>
+ <div id="loader" aria-hidden="true"><img src="/logo-belly.svg" alt=""></div>
  <section class="view" id="vFeed">
   <div class="reel" id="feed" aria-live="polite"></div>
   <div class="dock" id="dock">
@@ -155,7 +155,7 @@ nav.bar button[aria-current=page] svg{color:var(--toast)}
  <section class="view" id="vMine" hidden><div class="grid" id="grid"></div></section>
  <section class="view" id="vMreel" hidden><div class="reel" id="mreel"></div></section>
  <div class="topshade"></div>
- <div class="top"><button class="back" id="back" hidden>‹ My Awws</button><button class="brand" id="brand" aria-label="Loafing, back to the newest pose"><img src="/logo.svg" alt="">Loafing</button></div>
+ <div class="top"><button class="back" id="back" hidden>‹ My Awws</button><button class="brand" id="brand" aria-label="Loafing, back to the newest pose"><img src="/logo-belly.svg" alt="">Loafing</button></div>
  <button class="newp" id="newp" hidden>New pose ↑</button>
  <nav class="bar" aria-label="Main">
   <button id="nFeed" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Timeline</button>
@@ -238,7 +238,7 @@ let mine=[];
 async function buildMine(){
  const g=$('grid');
  try{mine=(await api('/api/mine?device='+DEV)).poses}catch{toast('Could not load your Awws');return}
- if(!mine.length){g.innerHTML=`<div class="nothing"><img src="/logo.svg" alt=""><h2>No Awws yet</h2><p>Swipe right or double-tap a pose you love. It will wait for you here.</p></div>`;return}
+ if(!mine.length){g.innerHTML=`<div class="nothing"><img src="/logo-belly.svg" alt=""><h2>No Awws yet</h2><p>Swipe right or double-tap a pose you love. It will wait for you here.</p></div>`;return}
  g.innerHTML=`<h1>My Awws</h1><div class="tiles">${mine.map((m,i)=>`<button class="tile" data-k="${i}" aria-label="${esc(m.name)}"><img src="${M+esc(m.img)}" alt="" loading="lazy"><span>${HEART}${m.n}</span></button>`).join('')}</div>`;
 }
 $('grid').addEventListener('click',async e=>{const t=e.target.closest('.tile');if(!t)return;
